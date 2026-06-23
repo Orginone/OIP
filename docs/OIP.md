@@ -1,8 +1,8 @@
 # 开放互联协议（Open Interconnect Protocol, OIP）
 
-> **文档版本**：v3.0 | **最后更新**：2026-06-23 | **状态**：规范中立版
+> **文档版本**：v4.0 | **最后更新**：2026-06-23 | **状态**：规范中立版
 >
-> **中立性声明**：本文档定义开放互联协议的规范要求，不规定实现语言、技术栈或部署架构。任何参与方按照本规范实现协议后，即可与其他符合规范的实现互操作，无需双方预先约定或相互依赖。
+> **中立性声明**：本文档定义开放互联协议的规范要求，不规定实现语言、技术栈或部署架构。任何参与方按照本规范实现协议后，即可与其他符合规范的实现互操作，无需双方预先约定或相互依赖。协议不偏袒任何市场主体，不内置对特定平台、技术或供应商的依赖。
 
 ## 一、核心设计理念
 
@@ -12,7 +12,15 @@
 
 利益已经可以在线流动——通过中心化的银行系统和去中心化的区块链，价值传递已基本解决。但**权利的流动**仍处于原始状态：权限以ACL、角色绑定等静态方式附着于系统，无法像数据或资金一样被独立地创建、转移、委托、撤销。
 
-**OIP的核心目标**：将权限作为一等公民（first-class citizen），使其能够像数据一样被标准化描述、在线传输、动态组合、可编程执行。
+与此同时，**市场流通领域存在更深层的结构性问题**：
+
+- **流量被中心化平台锁定**：商场、交易平台、共享平台等市场主体依赖中心化平台获取流量，用户与商家的关系被平台截留，市场流量数据被平台垄断，市场主体无法自主掌握流量主权
+- **实物与虚拟物流通割裂**：实物商品、软件、数据、服务等不同形态的资产缺乏统一的流通协议，跨品类交易需要重复适配
+- **超大组织内部流通受阻**：大型组织内部跨部门、跨子公司的资源流通缺乏标准化机制，依赖内部工单、审批等低效流程
+- **供应商锁定严重**：各类应用和系统采用私有化的权限与交易模型，迁移成本高昂，市场主体难以自主选择技术方案
+- **适配改造成本高**：现有应用接入新的流通体系需要进行大量改造，缺乏低成本的适配路径
+
+**OIP的核心目标**：将权限作为一等公民（first-class citizen），使其能够像数据一样被标准化描述、在线传输、动态组合、可编程执行。并在此基础上，构建**去中心化的流通与交易市场协议**，让市场流量回归用户，客观中立地反映市场流量情况，不被任何中心化平台锁定。
 
 ### 1.2 设计原则
 
@@ -22,6 +30,10 @@
 4. **协议无关执行**：权限的验证和执行不依赖于特定平台、区块链或中心化服务。
 5. **人人、智能体、物平等**：所有参与者（人类、AI Agent、IoT设备）使用同一套身份和权限体系。
 6. **默认拒绝（Deny by Default）**：任何未被显式授权的操作一律拒绝，不存在隐含权限。
+7. **市场中立（Market Neutrality）**：协议不偏袒任何市场主体，流量数据归参与方所有，任何实现方均可基于协议搭建市场，市场之间可互通。
+8. **反供应商锁定（Anti Vendor Lock-in）**：协议只规定互操作要求，不绑定特定技术栈、平台或供应商；参与方可自由选择实现方案并随时迁移。
+9. **低成本适配（Low Adaptation Cost）**：通过智能体编程等机制，为现有应用和系统提供低侵入、标准化的适配路径，降低改造门槛。
+10. **实物虚拟统一（Unified Physical & Virtual）**：实物资产与虚拟资产（软件、数据、服务等）使用统一的流通协议，支持跨品类组合交易。
 
 ## 二、协议架构
 
@@ -30,7 +42,13 @@
 ```text
 ┌─────────────────────────────────────────────────────────┐
 │                    应用层（Application）                 │
-│         具体的业务逻辑、服务编排、用户体验               │
+│      商场、交易平台、共享平台、组织内部系统等             │
+├─────────────────────────────────────────────────────────┤
+│              智能体适配层（Agent Adaptation）            │
+│   智能体编程、协议桥接、遗留系统低侵入适配               │
+├─────────────────────────────────────────────────────────┤
+│              市场流通层（Market Circulation）            │
+│   资产挂牌、发现、撮合、结算、流量度量                   │
 ├─────────────────────────────────────────────────────────┤
 │                   权限执行层（Enforcement）              │
 │    权限验证、策略决策点(PDP)、策略执行点(PEP)            │
@@ -54,6 +72,8 @@
 | 权利描述层 | 权限的建模、序列化、校验 | 权限的传输与存储 |
 | 权限传输层 | 权限令牌的发行、委托、撤销通信 | 权限的执行决策 |
 | 权限执行层 | 访问请求的决策与执行 | 权限的创建与传输 |
+| 市场流通层 | 资产挂牌、发现、撮合、结算、流量度量 | 业务逻辑编排 |
+| 智能体适配层 | 协议桥接、遗留系统适配、自动化编排 | 协议核心机制 |
 | 应用层 | 业务逻辑编排 | 协议底层机制 |
 
 ### 2.2 核心角色
@@ -61,14 +81,21 @@
 | 角色 | 定义 | 必选 |
 | --- | --- | --- |
 | **权利主体（Subject）** | 持有权限的实体，可以是人、智能体或设备 | 是 |
-| **权利客体（Object）** | 权限所作用的资源（数据、服务、计算资源等） | 是 |
-| **权利操作（Operation）** | 对客体可执行的动作（读、写、执行、委托等） | 是 |
+| **权利客体（Object）** | 权限所作用的资源（实物、数据、软件、服务等） | 是 |
+| **权利操作（Operation）** | 对客体可执行的动作（读、写、执行、委托、交易等） | 是 |
 | **权利发行方（Issuer）** | 创建并签发权限的权威实体 | 是 |
 | **权利验证方（Verifier）** | 验证权限真实性和有效性的实体 | 是 |
 | **权利注册表（Registry）** | 记录权限状态的可信存储（实现方式不限） | 否* |
 | **权利审计方（Auditor）** | 对权限操作进行独立审计的第三方实体 | 否 |
+| **资产挂牌方（Lister）** | 将资产挂牌到市场进行流通的权利主体 | 否 |
+| **市场运营方（Marketplace）** | 基于协议搭建流通/交易市场的参与方 | 否 |
+| **撮合方（Matcher）** | 对挂牌资产与需求进行匹配的参与方或智能体 | 否 |
+| **结算方（Settler）** | 处理交易结算（权利交割与对价支付）的参与方 | 否 |
+| **流量度量方（Metrics Provider）** | 客观记录并发布市场流量数据的参与方 | 否 |
 
 > *注册表为可选组件：在完全离线场景下，可通过纯密码学验证（签名链）替代注册表查询，但会丧失实时撤销能力。
+>
+> 市场相关角色均为可选，任何参与方均可同时承担多个角色。协议不规定角色必须由特定实体承担，确保市场中立与反锁定。
 
 ## 三、协议详细规范
 
@@ -137,14 +164,15 @@
       "type": "object",
       "required": ["type", "id"],
       "properties": {
-        "type": { "enum": ["Dataset", "Service", "Compute", "Device", "Stream", "Container"] },
+        "type": { "enum": ["Dataset", "Service", "Compute", "Device", "Stream", "Container", "PhysicalAsset", "Software", "DataProduct", "DigitalAsset", "ResourceBundle"] },
         "id": { "type": "string" },
-        "location": { "type": "string" }
+        "location": { "type": "string" },
+        "metadata": { "type": "object" }
       }
     },
     "operation": {
       "type": "array",
-      "items": { "enum": ["read", "write", "execute", "delete", "delegate", "revoke", "transfer", "query", "derive"] },
+      "items": { "enum": ["read", "write", "execute", "delete", "delegate", "revoke", "transfer", "query", "derive", "list", "offer", "accept", "match", "settle", "rent", "subscribe"] },
       "minItems": 1,
       "uniqueItems": true
     },
@@ -238,6 +266,13 @@
 | `delegate` | 委托权限给他人 | 是 | 受 `delegation.maxDepth` 约束 |
 | `revoke` | 撤销已授出的权限 | 否 | 仅原发行方或被授权方可执行 |
 | `transfer` | 转移权限所有权 | 否 | 转移后原持有者丧失权限 |
+| `list` | 将资产挂牌到市场进行流通 | 是 | 触发市场流通层挂牌流程 |
+| `offer` | 发起交易要约（报价/换物） | 是 | 包含对价与交割条件 |
+| `accept` | 接受交易要约 | 否 | 触发结算流程 |
+| `match` | 对挂牌资产与需求进行撮合 | 否 | 撮合方专用，不转移权限 |
+| `settle` | 执行交易结算（权利交割+对价支付） | 否 | 结算方专用 |
+| `rent` | 出租使用权（限时转移） | 是 | 到期自动回收 |
+| `subscribe` | 订阅资产更新或使用权 | 是 | 周期性授权 |
 
 #### 3.1.4 约束评估规则
 
@@ -619,6 +654,73 @@ function verifyWithLazyCascade(token):
     return VALID(chain)
 ```text
 
+#### 3.3.7 本地与局域网优先路由
+
+为提升性能、降低网络延迟，OIP 传输层在解析对端地址时**优先选择本地或局域网路径**，仅在本地/局域网不可达时回退到广域网。
+
+**路由优先级**：
+
+| 优先级 | 路径类型 | 判定条件 | 说明 |
+| --- | --- | --- | --- |
+| P0 | 同进程/同主机 | 对端 DID 解析到本机 loopback | 零网络开销 |
+| P1 | 局域网 | 对端地址与本地在同一子网（RFC 1918） | 低延迟、高带宽 |
+| P2 | 同自治域（AS） | 对端 IP 属于同一 ASN | 域内路由，延迟较低 |
+| P3 | 广域网 | 以上均不可达 | 标准公网路径 |
+
+**地址解析流程**：
+
+```text
+function resolveEndpoint(peerDid):
+    // 1. 查询 DID 文档，获取对端所有可用端点
+    endpoints = didDocument(peerDid).serviceEndpoints
+    
+    // 2. 按优先级分类端点
+    local    = filter(endpoints, isLocalHost)
+    lan      = filter(endpoints, isSameSubnet)
+    intraAS  = filter(endpoints, isSameAS)
+    wan      = filter(endpoints, isPublicRoutable)
+    
+    // 3. 按优先级探测，返回首个可达端点
+    for endpoint in (local + lan + intraAS + wan):
+        if probe(endpoint, timeout=100ms):
+            return endpoint
+    
+    return UNREACHABLE
+```text
+
+**端点声明**（DID 文档中的 service 字段扩展）：
+
+```json
+{
+  "service": [
+    {
+      "id": "did:oip:bob#oip-local",
+      "type": "OIPTransfer",
+      "serviceEndpoint": "https://192.168.1.100:8443/oip/v1",
+      "scope": "lan"
+    },
+    {
+      "id": "did:oip:bob#oip-public",
+      "type": "OIPTransfer",
+      "serviceEndpoint": "https://oip.bob.example.com/oip/v1",
+      "scope": "wan"
+    }
+  ]
+}
+```text
+
+**路由策略要求**：
+
+| 要求编号 | 要求 | 说明 |
+| --- | --- | --- |
+| ROUTE-001 | 实现方须支持端点优先级排序 | 按 P0→P3 顺序探测 |
+| ROUTE-002 | 局域网端点探测超时不超过 100ms | 避免局域网故障拖慢整体 |
+| ROUTE-003 | 回退到广域网时须记录事件日志 | 便于排查局域网故障 |
+| ROUTE-004 | 不得绕过对端声明的端点 | 尊重对端的端点配置主权 |
+| ROUTE-005 | 局域网通信仍须使用 TLS 1.2+ | 不因局域网而降低安全性 |
+
+> 本地/局域网优先路由对组织内部流通场景（§4.6）尤为重要——跨部门资源流通的大部分流量可在组织内网完成，无需经过公网绕行。
+
 ### 3.4 身份与信任层
 
 - **去中心化标识符（DID）**：每个参与者拥有全球唯一的DID，遵循 W3C DID Core 规范，使用 `did:oip` 方法
@@ -700,6 +802,387 @@ function resolveConflicts(permissions, request):
     
     return evaluate(mergedConstraints, request)
 ```text
+
+### 3.7 市场流通与交易协议
+
+OIP 市场流通层定义了基于权利令牌的**去中心化流通与交易协议**。任何参与方均可基于本协议搭建市场（商场、交易平台、共享平台、组织内部流通平台等），市场之间通过统一的协议互通，**流量数据归参与方所有，不被任何中心化平台锁定**。
+
+#### 3.7.1 资产描述模型
+
+资产（Asset）是市场流通的基本单元，可以是实物或虚拟物。资产描述扩展自 RDL 的 `object` 字段：
+
+```json
+{
+  "@context": "https://oip.dev/asset/v1",
+  "type": "Asset",
+  "id": "oip:asset:abc123",
+  "assetType": "PhysicalAsset",
+  "owner": "did:oip:merchant-a",
+  "title": "工业传感器模块 SN-2026",
+  "description": "高精度温湿度传感器，支持 OIP 标准接口",
+  "attributes": {
+    "category": "industrial-iot",
+    "condition": "new",
+    "warranty": "12-months"
+  },
+  "location": "oip://logistics/warehouse/shanghai-01",
+  "provenance": [
+    { "owner": "did:oip:factory-x", "from": "2026-01-15T00:00:00Z", "action": "manufactured" },
+    { "owner": "did:oip:merchant-a", "from": "2026-03-01T00:00:00Z", "action": "purchased" }
+  ],
+  "rights": ["oip:perm:read001", "oip:perm:use001", "oip:perm:resell001"],
+  "transferable": true,
+  "divisible": false,
+  "issuedAt": "2026-06-23T10:00:00Z",
+  "signature": { "algorithm": "Ed25519", "value": "...", "keyId": "did:oip:merchant-a#key-1" }
+}
+```text
+
+**资产类型枚举**：
+
+| 资产类型 | 说明 | 示例 |
+| --- | --- | --- |
+| `PhysicalAsset` | 实物资产 | 设备、商品、房产 |
+| `Software` | 软件资产 | 应用、组件、智能体 |
+| `DataProduct` | 数据产品 | 数据集、数据流、API |
+| `Service` | 服务资产 | 计算服务、存储服务 |
+| `DigitalAsset` | 数字资产 | 数字凭证、NFT、版权 |
+| `Compute` | 计算资源 | CPU/GPU 算力、带宽 |
+| `ResourceBundle` | 资源组合 | 跨品类组合包 |
+
+#### 3.7.2 挂牌协议（Listing）
+
+资产挂牌方将资产及其流通权限发布到市场：
+
+```text
+POST /oip/v1/market/listings
+Authorization: Bearer <lister_token>
+
+Request:
+{
+  "asset": { "id": "oip:asset:abc123", "type": "PhysicalAsset" },
+  "marketId": "oip:market:marketplace-x",
+  "listingType": "sale",
+  "price": { "amount": "1000", "currency": "oip:credit", "unit": "CNY" },
+  "conditions": {
+    "minOrder": 1,
+    "maxOrder": 100,
+    "delivery": "oip://logistics/standard",
+    "settlement": "atomic"
+  },
+  "constraints": {
+    "temporal": { "start": "2026-07-01T00:00:00Z", "end": "2026-12-31T23:59:59Z" },
+    "spatial": { "scope": "CN" }
+  },
+  "delegation": { "allow": true, "maxDepth": 2 }
+}
+
+Response 201:
+{
+  "listingId": "oip:listing:xyz789",
+  "status": "ACTIVE",
+  "publishedAt": "2026-06-23T10:00:00Z",
+  "marketId": "oip:market:marketplace-x"
+}
+```text
+
+**挂牌类型**：
+
+| 挂牌类型 | 说明 | 权利流转方式 |
+| --- | --- | --- |
+| `sale` | 出售 | 转移所有权（transfer） |
+| `rent` | 出租 | 限时转移使用权（rent） |
+| `share` | 共享 | 授予使用权（read/execute） |
+| `auction` | 拍卖 | 竞价后转移所有权 |
+| `barter` | 以物易物 | 双向转移所有权 |
+| `subscribe` | 订阅 | 周期性授权 |
+
+#### 3.7.3 发现协议（Discovery）
+
+市场发现协议支持跨市场搜索，确保流量不被单一市场锁定。发现请求可广播到多个市场，结果聚合返回：
+
+```text
+POST /oip/v1/market/discover
+
+Request:
+{
+  "query": {
+    "assetType": ["PhysicalAsset", "DataProduct"],
+    "category": "industrial-iot",
+    "priceRange": { "min": "100", "max": "5000", "currency": "CNY" },
+    "location": "CN",
+    "attributes": { "condition": "new" }
+  },
+  "markets": ["oip:market:marketplace-x", "oip:market:marketplace-y"],
+  "aggregation": "merge",
+  "sortBy": "price-asc",
+  "limit": 20
+}
+
+Response 200:
+{
+  "results": [
+    {
+      "listingId": "oip:listing:xyz789",
+      "marketId": "oip:market:marketplace-x",
+      "asset": { "id": "oip:asset:abc123", "type": "PhysicalAsset", "title": "..." },
+      "price": { "amount": "1000", "currency": "CNY" },
+      "lister": "did:oip:merchant-a",
+      "relevanceScore": 0.95
+    }
+  ],
+  "totalFound": 42,
+  "marketsQueried": 2,
+  "metricsRef": "oip:metrics:discover:session-001"
+}
+```text
+
+> 发现协议不规定市场必须返回所有结果，但返回的结果必须真实可验证。市场运营方不得伪造挂牌信息，挂牌方可通过签名验证挂牌真实性。
+
+#### 3.7.4 撮合协议（Matching）
+
+撮合可由市场运营方、独立撮合方或智能体执行。撮合方持有 `match` 权限，但不转移任何权限：
+
+```text
+POST /oip/v1/market/match
+Authorization: Bearer <matcher_token>
+
+Request:
+{
+  "listings": ["oip:listing:xyz789", "oip:listing:abc456"],
+  "demands": [
+    { "subject": "did:oip:buyer-b", "assetType": "PhysicalAsset", "maxPrice": "1200" }
+  ],
+  "strategy": "best-price",
+  "constraints": { "location": "CN" }
+}
+
+Response 200:
+{
+  "matches": [
+    {
+      "listingId": "oip:listing:xyz789",
+      "demand": { "subject": "did:oip:buyer-b" },
+      "matchScore": 0.92,
+      "suggestedPrice": { "amount": "1000", "currency": "CNY" },
+      "validUntil": "2026-06-24T10:00:00Z"
+    }
+  ]
+}
+```text
+
+#### 3.7.5 要约与结算协议（Offer & Settlement）
+
+交易通过要约（offer）→ 接受（accept）→ 结算（settle）三步完成：
+
+```text
+POST /oip/v1/market/offers
+Authorization: Bearer <buyer_token>
+
+Request:
+{
+  "listingId": "oip:listing:xyz789",
+  "buyer": "did:oip:buyer-b",
+  "price": { "amount": "1000", "currency": "CNY" },
+  "quantity": 1,
+  "settlementMethod": "atomic",
+  "delivery": { "method": "oip://logistics/standard", "address": "oip://addr/buyer-b" }
+}
+
+Response 201:
+{
+  "offerId": "oip:offer:def456",
+  "status": "PENDING",
+  "expiresAt": "2026-06-24T10:00:00Z"
+}
+```text
+
+**结算模式**：
+
+| 结算模式 | 说明 | 适用场景 |
+| --- | --- | --- |
+| `atomic` | 原子结算：权利交割与对价支付同时完成 | 标准交易 |
+| `escrow` | 托管结算：第三方托管对价，确认后释放 | 高价值交易 |
+| `deferred` | 延迟结算：先交割权利，后支付对价 | 信用交易 |
+| `barter` | 以物易物：双向权利交割 | 换物交易 |
+
+**结算流程**：
+
+```text
+1. 结算方验证 offer 双方签名与权限
+2. 验证挂牌方持有 transfer 权限
+3. 执行权利交割：
+   - 发行新 Rights Token 给买方（transfer 语义）
+   - 撤销卖方原 Rights Token
+4. 执行对价支付（协议不规定支付通道，由结算方对接）
+5. 记录交易凭证（含双方签名、资产ID、价格、时间戳）
+6. 发布交易事件到流量度量方
+```text
+
+#### 3.7.6 流量度量协议（Traffic Metrics）
+
+流量度量协议确保市场流量数据**客观中立地反映市场情况，归参与方所有**：
+
+```text
+POST /oip/v1/market/metrics/report
+Authorization: Bearer <marketplace_token>
+
+Request:
+{
+  "marketId": "oip:market:marketplace-x",
+  "period": { "start": "2026-06-01T00:00:00Z", "end": "2026-06-30T23:59:59Z" },
+  "metrics": {
+    "totalListings": 1523,
+    "activeListings": 892,
+    "totalTransactions": 341,
+    "totalVolume": { "amount": "452300", "currency": "CNY" },
+    "uniqueParticipants": 287,
+    "assetBreakdown": {
+      "PhysicalAsset": { "listings": 450, "transactions": 120 },
+      "DataProduct": { "listings": 320, "transactions": 180 }
+    }
+  },
+  "signature": { "algorithm": "Ed25519", "value": "...", "keyId": "did:oip:marketplace-x#key-1" }
+}
+
+Response 200:
+{
+  "metricsId": "oip:metrics:2026-06:marketplace-x",
+  "verified": true,
+  "publishedAt": "2026-07-01T00:00:00Z"
+}
+```text
+
+**流量度量原则**：
+
+1. **参与方自主拥有**：流量数据由参与方自行记录和签名，不依赖中心化平台统计
+2. **可验证**：所有度量数据附带签名，可被独立审计
+3. **可聚合**：多个市场的流量数据可按统一格式聚合，形成全局市场视图
+4. **不可篡改**：度量数据发布后通过注册表锚定，防止事后篡改
+5. **隐私保护**：聚合数据不泄露个体交易细节，支持零知识证明验证总量
+
+#### 3.7.7 跨市场互通
+
+基于协议的市场天然支持互通，无需市场间签订双边协议：
+
+| 互通能力 | 实现方式 | 说明 |
+| --- | --- | --- |
+| 跨市场发现 | 发现协议广播到多市场 | 买方可同时搜索多个市场 |
+| 跨市场交易 | 要约可指向任意市场的挂牌 | 交易不受市场边界限制 |
+| 跨市场结算 | 结算方独立于市场运营方 | 结算可由第三方执行 |
+| 流量聚合 | 流量度量协议统一格式 | 全局流量可聚合统计 |
+| 身份互通 | 统一 DID 体系 | 同一身份可在任意市场使用 |
+
+> 市场运营方可自行决定是否开放跨市场互通，但协议不提供技术层面的锁定机制。这确保了**反供应商锁定**原则在协议层得到保障。
+
+### 3.8 智能体适配层
+
+智能体适配层（Agent Adaptation Layer）为现有应用和系统提供**低侵入、标准化的适配路径**，通过智能体编程降低改造和适配成本，避免供应商锁定。
+
+#### 3.8.1 适配层架构
+
+```text
+┌─────────────────────────────────────────────────────────┐
+│              现有应用/系统（Legacy Systems）             │
+│   ERP、CRM、电商平台、共享平台、IoT 平台等              │
+├─────────────────────────────────────────────────────────┤
+│              适配连接器（Adaptation Connector）          │
+│   协议桥接、数据映射、事件转换                          │
+├─────────────────────────────────────────────────────────┤
+│              智能体运行时（Agent Runtime）               │
+│   智能体调度、策略执行、自动化编排                      │
+├─────────────────────────────────────────────────────────┤
+│              OIP 协议核心（Protocol Core）               │
+│   身份、权限、令牌、市场流通                            │
+└─────────────────────────────────────────────────────────┘
+```text
+
+#### 3.8.2 适配连接器规范
+
+适配连接器将现有系统的权限/交易模型映射到 OIP 协议，**无需改造现有系统核心逻辑**：
+
+| 适配类型 | 映射方向 | 说明 |
+| --- | --- | --- |
+| 身份映射 | 系统 UserID → DID | 现有用户身份映射为 OIP DID |
+| 权限映射 | ACL/Role → RDL Permission | 现有权限模型映射为 RDL 权限 |
+| 令牌映射 | Session Token → Rights Token | 现有会话令牌映射为 OIP 令牌 |
+| 资产映射 | 商品/资源 → Asset | 现有商品/资源映射为 OIP 资产 |
+| 交易映射 | 订单 → Offer+Settlement | 现有订单流程映射为 OIP 交易 |
+| 事件映射 | 系统事件 → OIP 事件 | 现有事件转换为 OIP 标准事件 |
+
+**适配连接器声明**（实现方须提供）：
+
+```json
+{
+  "@context": "https://oip.dev/adapter/v1",
+  "type": "Adapter",
+  "id": "oip:adapter:erp-bridge-001",
+  "targetSystem": "SAP-ERP",
+  "version": "1.0.0",
+  "mappings": {
+    "identity": { "source": "sap-user-id", "target": "did:oip:{mapped}" },
+    "permission": { "source": "sap-role", "target": "oip:rdl:permission" },
+    "asset": { "source": "sap-material", "target": "oip:asset" }
+  },
+  "capabilities": ["read", "write", "list", "offer", "settle"],
+  "invasiveness": "low",
+  "signature": { "algorithm": "Ed25519", "value": "...", "keyId": "..." }
+}
+```text
+
+#### 3.8.3 智能体编程模型
+
+智能体（Agent）作为 OIP 的一等参与方，可自主执行权限获取、资产交易、流程编排等操作：
+
+```json
+{
+  "@context": "https://oip.dev/agent/v1",
+  "type": "Agent",
+  "id": "did:oip:agent-procurement",
+  "name": "采购智能体",
+  "owner": "did:oip:org-alpha",
+  "capabilities": ["discover", "offer", "accept", "settle", "delegate"],
+  "policies": [
+    {
+      "trigger": "inventory_below_threshold",
+      "action": "discover_and_offer",
+      "constraints": {
+        "maxBudget": { "amount": "50000", "currency": "CNY" },
+        "preferredMarkets": ["oip:market:marketplace-x"],
+        "autoApprove": true
+      }
+    },
+    {
+      "trigger": "offer_accepted",
+      "action": "settle_and_notify",
+      "constraints": { "settlementMethod": "atomic" }
+    }
+  ],
+  "delegation": {
+    "fromOwner": "oip:perm:procure001",
+    "maxDepth": 1,
+    "shrinkOnly": true
+  }
+}
+```text
+
+**智能体权限约束**：
+
+- 智能体持有的权限来自所有者委托，遵循委托链规则（权限只能收窄）
+- 智能体的策略（policies）定义其自主行为边界，超出边界须请求所有者审批
+- 智能体的所有操作记录在 OIP 审计日志中，可追溯
+
+#### 3.8.4 适配成本控制
+
+| 适配维度 | 传统方式 | OIP 适配层 | 成本降低 |
+| --- | --- | --- | --- |
+| 身份对接 | 双边开发认证接口 | 统一 DID 映射 | 显著降低 |
+| 权限对接 | 逐系统适配 ACL/角色 | 统一 RDL 映射 | 显著降低 |
+| 交易对接 | 逐平台开发订单接口 | 统一 Offer+Settlement | 显著降低 |
+| 市场接入 | 逐平台签约入驻 | 协议级自动互通 | 显著降低 |
+| 系统迁移 | 全量数据迁移+改造 | 适配连接器可替换 | 显著降低 |
+
+> 适配连接器本身也是 OIP 资产，可挂牌流通。这确保了适配方案的**可竞争性**——任何参与方均可提供适配方案，避免适配层本身成为新的锁定点。
 
 ## 四、协议交互流程
 
@@ -822,6 +1305,79 @@ Agent-A (持有多项权限)
 }
 ```text
 
+### 4.5 市场交易场景：跨市场购买实物资产
+
+```text
+┌────────┐    ┌──────────┐    ┌──────────┐    ┌────────┐    ┌────────┐
+│ Buyer  │    │Market-X  │    │Market-Y  │    │Lister  │    │Settler │
+└───┬────┘    └────┬─────┘    └────┬─────┘    └───┬────┘    └───┬────┘
+    │              │               │              │             │
+    │ 1. Discover(跨市场搜索)      │              │             │
+    │ ────────────>│               │              │             │
+    │              │ ────────────>│              │             │
+    │ <────────────│ <────────────│              │             │
+    │ (聚合结果)   │               │              │             │
+    │              │               │              │             │
+    │ 2. 选择 Market-X 的挂牌      │              │             │
+    │ 3. 发起 Offer                │              │             │
+    │ ────────────>│               │              │             │
+    │              │ ───────────────────────────>│             │
+    │              │ (转发要约给挂牌方)           │             │
+    │              │ <───────────────────────────│             │
+    │              │ (挂牌方接受)                │             │
+    │ <────────────│                              │             │
+    │ (要约已接受) │                              │             │
+    │              │                               │             │
+    │ 4. 请求结算  │                               │             │
+    │ ────────────────────────────────────────────────────────>│
+    │              │                                │            │
+    │              │           5. Settler 验证双方签名与权限     │
+    │              │           6. 权利交割(发行新Token给Buyer)  │
+    │              │           7. 对价支付(对接支付通道)        │
+    │              │           8. 记录交易凭证                  │
+    │              │           9. 发布交易事件到流量度量方      │
+    │              │                                │            │
+    │ <────────────────────────────────────────────────────────│
+    │ (结算完成，持有资产权利Token)                              │
+```text
+
+### 4.6 组织内部流通场景：跨部门资源共享
+
+```text
+┌────────────┐    ┌────────────┐    ┌────────────┐
+│ 部门A      │    │ 组织内部   │    │ 部门B      │
+│ (资源所有方)│    │ 流通平台   │    │ (资源使用方)│
+└─────┬──────┘    └─────┬──────┘    └─────┬──────┘
+      │                 │                 │
+      │ 1. 资产挂牌(list)│                 │
+      │ ───────────────>│                 │
+      │ (内部流通权限)   │                 │
+      │                 │                 │
+      │                 │ 2. 发现资源     │
+      │                 │ <───────────────│
+      │                 │ (搜索内部市场)  │
+      │                 │ ───────────────>│
+      │                 │                 │
+      │                 │ 3. 发起要约     │
+      │                 │ <───────────────│
+      │                 │                 │
+      │ 4. 审批(可配置自动/人工)          │
+      │ <───────────────│                 │
+      │ ───────────────>│                 │
+      │                 │ ───────────────>│
+      │                 │ (要约已接受)    │
+      │                 │                 │
+      │ 5. 结算(内部结算，可无对价)       │
+      │ ──────────────────────────────────>│
+      │                 │                 │
+      │                 │ 6. 部门B获得使用权Token           │
+      │                 │    (受组织策略约束)               │
+      │                 │                 │
+      │                 │ 7. 流量度量(组织内部流量统计)     │
+```text
+
+> 组织内部流通场景下，可配置组织策略（如审批规则、使用限制等）作为 RDL 约束，无需开发独立的权限系统。
+
 ## 五、安全与隐私
 
 ### 5.1 威胁模型
@@ -904,6 +1460,8 @@ Agent-A (持有多项权限)
 | TRANS-001 | 实现 §3.3 定义的所有 API 端点 | 各端点请求/响应格式符合规范 |
 | TRANS-002 | 错误响应遵循 §3.3.1 统一格式 | 错误时返回正确的错误码和结构 |
 | TRANS-003 | 所有通信使用 TLS 1.2+ 加密 | 明文通信被拒绝 |
+| TRANS-004 | 支持 §3.3.7 本地/局域网优先路由 | 局域网可达时优先使用局域网端点 |
+| TRANS-005 | 局域网端点探测超时不超过 100ms | 探测超时后正确回退广域网 |
 
 #### 6.1.5 注册表一致性（可选）
 
@@ -912,6 +1470,30 @@ Agent-A (持有多项权限)
 | REG-001 | 实现注册表核心接口（§3.5.2） | 各接口行为符合规范 |
 | REG-002 | 支持权限状态机（§3.5.3） | 状态流转符合定义 |
 | REG-003 | 支持级联撤销（§3.3.6） | 父级撤销后子级同步失效 |
+
+#### 6.1.6 市场流通层一致性（可选）
+
+| 要求编号 | 要求 | 验证方式 |
+| --- | --- | --- |
+| MKT-001 | 资产描述符合 §3.7.1 模型 | 非法资产描述被拒绝 |
+| MKT-002 | 实现挂牌接口（§3.7.2） | 挂牌请求/响应格式正确 |
+| MKT-003 | 实现发现接口（§3.7.3）并支持跨市场查询 | 跨市场发现返回聚合结果 |
+| MKT-004 | 实现要约与结算接口（§3.7.5） | 交易流程完整可执行 |
+| MKT-005 | 结算后正确执行权利交割（发行新Token、撤销旧Token） | 交割后买卖双方权限状态正确 |
+| MKT-006 | 流量度量数据附带签名（§3.7.6） | 度量数据可被独立验证 |
+| MKT-007 | 不得伪造挂牌信息 | 挂牌方可通过签名验证挂牌真实性 |
+| MKT-008 | 不对跨市场互通设置技术锁定 | 跨市场发现与交易可正常执行 |
+
+#### 6.1.7 智能体适配层一致性（可选）
+
+| 要求编号 | 要求 | 验证方式 |
+| --- | --- | --- |
+| ADP-001 | 适配连接器须提供 §3.8.2 声明 | 声明字段完整且签名有效 |
+| ADP-002 | 适配连接器不得要求改造现有系统核心逻辑 | 现有系统无需修改即可接入 |
+| ADP-003 | 智能体须通过委托链获得权限（§3.8.3） | 无委托链的智能体操作被拒绝 |
+| ADP-004 | 智能体权限不得超出所有者授权范围 | 智能体操作受 shrinkOnly 约束 |
+| ADP-005 | 适配连接器本身可替换，不形成新锁定 | 替换连接器后协议功能正常 |
+| ADP-006 | 智能体操作记录在审计日志中 | 所有智能体操作可追溯 |
 
 ### 6.2 互操作保证
 
@@ -999,6 +1581,17 @@ OIP 作为权利流通的底层协议，可与其他协议层叠使用。以下�
 
 ## 八、总结
 
-OIP的核心创新在于**将权限从系统的附属品提升为独立可流动的数字资产**。通过标准化的权利描述语言、可验证的委托链令牌、以及去中心化的注册表，OIP让人、智能体和设备能够在遵守统一协议的基础上，实现权限的创建、流转、委托和验证——**让权利像数据一样流动，让利益像资金一样可编程**。
+OIP的核心创新在于**将权限从系统的附属品提升为独立可流动的数字资产**。通过标准化的权利描述语言、可验证的委托链令牌、去中心化的注册表，以及市场流通与智能体适配两层扩展，OIP让人、智能体和设备能够在遵守统一协议的基础上，实现权限的创建、流转、委托、交易和验证——**让权利像数据一样流动，让利益像资金一样可编程**。
 
 这不是又一个数据互操作协议，而是**互操作的元协议**——它不关心数据以什么格式存储、通过什么通道传输，它只关心一件事：**谁有权对什么做什么，以及这个权利是怎么来的**。
+
+基于 OIP，可以构建**去中心化的流通与交易市场**：
+
+- **市场流量回归用户**：流量数据由参与方自主记录和签名，客观中立地反映市场情况，不被中心化平台锁定
+- **实物虚拟统一流通**：实物资产与虚拟资产（软件、数据、服务等）使用统一协议，支持跨品类组合交易
+- **跨市场主体互通**：商场、交易平台、共享平台、组织内部系统等不同市场主体基于协议自动互通
+- **超大组织内部流通**：组织内部跨部门、跨子公司的资源流通通过统一协议标准化，无需开发独立权限系统
+- **低成本适配接入**：通过智能体编程和适配连接器，现有应用和系统无需改造核心逻辑即可接入
+- **避免供应商锁定**：协议只规定互操作要求，不绑定技术栈、平台或供应商，参与方可自由选择并随时迁移
+
+OIP 的目标是让权利流动的协议层成为像 TCP/IP 一样的公共基础设施——**开放、中立、可互操作，属于所有参与者**。
