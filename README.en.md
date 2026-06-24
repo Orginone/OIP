@@ -8,24 +8,38 @@ English | [中文](./README.md)
 
 ## Why OIP
 
-### A Unified Market Needs Infrastructure
+### The Global Governance Question of the Digital Age
 
-A unified market is not built by a single administrative decree. Over two thousand years ago, Qin Shi Huang **standardized the script, axle widths, weights, and measures**, relying on the coercive power of a central authority to make the realm "follow one ethic"—this is **top-down unification**. Modern centralized platforms follow the same logic: if you join my platform, you must use my identity system, my permission model, my transaction rules, and my traffic gateway.
+The Internet enables information to flow freely. Blockchain enables value to flow freely. But **rights** remain locked in fragmented system silos, each governed by its own rules. Today, every platform, every organization, and every nation defines "who can do what" in its own way—a fractured network woven from countless private standards.
 
-The cost of **centralized unification** is the loss of market vitality:
+The question before humanity is: **Can we build an open protocol to unify the global circulation of rights, just as TCP/IP unified the global network?**
 
-- **Traffic lock-in**: Merchant-customer relationships are intercepted by the platform; market traffic data becomes the platform's private property
-- **Rights attached**: Permissions are statically welded into systems via ACLs and role bindings, unable to flow
-- **Migration blocked**: Proprietary permission and transaction models make it hard for market participants to choose their own technology
-- **Innovation suppressed**: New entrants must adapt to incumbent platforms' proprietary protocols, with high barriers
+This is not a technical question—it is a governance question. Over two millennia ago, Chinese philosophy proposed the ideal of "**Tian Xia Wei Gong**" (all under heaven belongs to the public)—the world belongs to all, not to any single ruler. Confucius taught "**do not impose on others what you do not wish for yourself**," laying the ethical foundation for equal negotiation. The wisdom of "**He Er Bu Tong**" (harmony in diversity) tells us that unity does not mean erasing differences, but reaching consensus while respecting them. These ideas resonate deeply with today's universal values of openness, equality, transparency, and self-determination, all pointing in one direction: **replace centralized power with open protocols to achieve fair and efficient global digital governance**.
 
-But the history of the Internet tells us that the unification that truly changed the world was not achieved by coercion, but by **protocols**. TCP/IP forced no one, yet it unified the global network. HTTP forced no one, yet it unified the World Wide Web. SMTP forced no one, yet it unified email. **Protocols are the infrastructure of a unified market**—they command no one, yet everyone can interoperate on them.
+### From Standardization to Protocol: Two Paths to Unification
 
-**What OIP does is unify the flow of rights through protocol, providing the underlying infrastructure for a unified market.**
+Qin Shi Huang **standardized the script, axle widths, weights, and measures**, using the coercive power of a central authority to create order—this is **top-down unification**. Efficient, but at the cost of power monopoly. Modern centralized platforms follow the same logic: join my platform, use my identity system, my permission model, my transaction rules, my traffic gateway.
 
-### The Open Protocol Way
+The cost of **centralized unification** is the imbalance of the global digital ecosystem:
 
-OIP does not rely on a central authority to issue standards and enforce them. Instead, it is **based on the equal rights of every individual**, leveraging the capabilities of intelligent agents to enable participants to autonomously negotiate and communicate, gradually converging on a globally unified protocol that everyone follows.
+- **Traffic lock-in**: Relationships between participants and users are intercepted by platforms; traffic data becomes the platform's private asset
+- **Rights attached**: Permissions are statically welded into systems via ACLs and role bindings, unable to flow across borders and platforms
+- **Migration blocked**: Proprietary permission and transaction models trap participants, creating digital dependency
+- **Innovation suppressed**: New entrants must adapt to incumbent platforms' proprietary protocols, raising barriers globally
+- **Inclusion hindered**: Developing nations and small participants lack fair infrastructure to access global digital markets
+
+But the history of the Internet tells us that the unification that truly changed the world was not achieved by coercion, but by **protocols**. TCP/IP forced no one, yet unified the global network. HTTP forced no one, yet unified the World Wide Web. SMTP forced no one, yet unified email. **Protocols are the public infrastructure of the digital world**—they demand allegiance from no one, yet everyone can interoperate on them.
+
+**OIP unifies the global circulation of rights through protocol, building a global public good for the digital age.**
+
+### Open Protocol for a Shared Future
+
+In the era of globalization, **rights circulation should know no borders**. Data element markets, digital asset trading, and cross-border collaboration all require open infrastructure that transcends any single platform, nation, or governance model. OIP is proposed in this context:
+
+- **For developed nations**: An open standard that breaks platform monopolies and promotes market competition
+- **For developing nations**: A zero-barrier fair channel to global digital markets, helping close the digital divide
+- **For multinational organizations**: A unified rights circulation protocol across jurisdictions and cultures, reducing compliance and collaboration costs
+- **For all humanity**: A digital governance infrastructure independent of any single power center, returning rights to individuals
 
 ```text
 Centralized Unification           Open Protocol Unification
@@ -39,11 +53,11 @@ Centralized Unification           Open Protocol Unification
   Script, axle widths              TCP/IP, HTTP, OIP
 ```
 
-This is no utopia—the Internet itself is the proof. OIP simply extends the Internet's unification of "data transport" to the unification of "rights circulation."
+OIP does not rely on any central authority to issue standards and enforce them. Instead, it is **based on the equal rights of every participant**, leveraging intelligent agents to enable global parties to autonomously negotiate and communicate, gradually converging on a globally unified protocol that everyone follows. This is no utopia—the Internet itself is the proof.
 
 ### Emergence of the Optimal Balance
 
-The deep logic of open protocols is consistent with the laws of "finding optimal solutions" in nature and mathematics:
+The deep logic of open protocols mirrors the laws of "finding optimal solutions" in nature and mathematics—whether the Eastern philosophy of "Dao follows nature" or the Western scientific "principle of least action," the underlying logic is the same:
 
 | Domain | Law | Correspondence to Open Protocols |
 | --- | --- | --- |
@@ -52,7 +66,7 @@ The deep logic of open protocols is consistent with the laws of "finding optimal
 | **Biology** | Evolution | Diverse participants evolve optimal collaboration patterns through trial and selection |
 | **Optimization** | Gradient descent in high-dimensional space | Local adjustments by all participants converge to a global optimum |
 
-In the OIP network, **humans, human-agent, and agent-agent** communicate openly based on a unified protocol. Every negotiation, transaction, and delegation is a "local gradient update." Without central scheduling, the network gradually converges to the **optimal balance point** of rights circulation—lowest cost, highest efficiency, widest coverage.
+In the OIP network, **humans, human-agent, and agent-agent** communicate openly based on a unified protocol. Every negotiation, transaction, and delegation is a "local gradient update." Without central scheduling, the network gradually converges to the **optimal balance point** of rights circulation—lowest cost, highest efficiency, widest coverage, and greatest fairness.
 
 ```text
        Human ←→ Human
@@ -68,11 +82,12 @@ In the OIP network, **humans, human-agent, and agent-agent** communicate openly 
 
 ### Why Now
 
-Three trends make OIP inevitable:
+Four trends make OIP inevitable:
 
-1. **Rights need to flow**: Data element markets, digital asset trading, and cross-organization collaboration all require rights to circulate online like data, not be locked in systems
-2. **Agents are ready**: AI Agents can autonomously negotiate, adapt protocols, and orchestrate processes—making the "autonomous negotiation" of open protocols more than just an idea
-3. **Decentralized tech is mature**: DID, Verifiable Credentials, and delegation chain verification are standardized, giving open protocols a deployable foundation
+1. **Rights need to flow**: Data element markets, digital asset trading, and cross-border collaboration all require rights to circulate online, not be locked in system silos
+2. **Agents are ready**: AI Agents can autonomously negotiate, adapt protocols, and orchestrate processes—making "autonomous negotiation" more than just an idea
+3. **Decentralized tech is mature**: DID, Verifiable Credentials, and delegation chain verification are standardized, providing a deployable foundation
+4. **Global governance calls**: Issues like digital sovereignty, cross-border data flow, and platform monopoly demand public infrastructure that transcends geopolitics—OIP offers a technically neutral, open solution
 
 ---
 
@@ -97,6 +112,7 @@ OIP is not yet another data interoperability protocol. It is a **meta-protocol f
 - **Low Adaptation Cost**: Provides low-intrusion adaptation paths for existing applications and systems via agent programming
 - **Unified Physical & Virtual**: Physical and virtual assets (software, data, services) use a unified circulation protocol
 - **Local-First Routing**: Prioritizes local or LAN paths to improve performance and reduce latency
+- **Harmony in Diversity**: The protocol unifies interoperability standards but does not prescribe internal governance—respecting the institutional and cultural differences of all participants
 
 ---
 
@@ -179,34 +195,42 @@ Dept A ──list──> Internal Circulation Platform ──discover──> Dep
 
 ---
 
-## Neutrality
+## Neutrality and Global Governance
 
-OIP is a neutral and impartial open protocol:
+OIP is a neutral and impartial open protocol, and a **public infrastructure for global digital governance**:
 
-- **No implementation language prescribed**: Can be implemented in any programming language
-- **No technology stack prescribed**: Does not depend on specific frameworks, databases, or blockchains
-- **No deployment architecture prescribed**: Centralized, decentralized, or hybrid deployments all work
-- **No mutual dependency**: Participants only need to implement the protocol specification to interoperate
-- **Traffic belongs to users**: Traffic data is recorded by participants themselves, not locked in by centralized platforms
+- **No implementation language prescribed**: Can be implemented in any programming language, compatible with global technology ecosystems
+- **No technology stack prescribed**: Does not depend on specific frameworks, databases, or blockchains, avoiding technology faction conflicts
+- **No deployment architecture prescribed**: Centralized, decentralized, or hybrid deployments all work, respecting digital sovereignty of all nations
+- **No mutual dependency**: Participants only need to implement the protocol specification to interoperate, without bilateral treaties
+- **Traffic belongs to users**: Traffic data is recorded by participants themselves, not monopolized by any platform or nation
 - **Competitive adaptation**: Adaptation connectors are themselves OIP assets that can be listed and circulated, preventing new lock-in
+- **No governance model prescribed**: The protocol does not embed any preference for ideology, political system, or economic model
+- **Inclusive design**: Low protocol barriers ensure fair access for developing nations and small participants
+
+OIP does not export values—it only provides the protocol foundation for interoperability. Just as TCP/IP does not care what content you transmit, OIP does not care how you govern; it only ensures the standardized circulation of rights.
 
 ---
 
 ## Who Should Join
 
-OIP's value grows with every participant. If you are one of the following, OIP needs you:
+OIP's value grows with the diversity and scale of its participants. Regardless of your country, system, or cultural background, OIP offers a fair access point:
 
 ### Market Participants
 
 **Marketplaces, trading platforms, sharing platforms**: Build your market on OIP and gain cross-market interoperability without being locked in by centralized platforms. Your customer relationships and traffic data belong to you.
 
-### Large Organizations
+### Large Organizations and Public Institutions
 
-**Enterprise groups, government agencies, industry alliances**: Standardize internal cross-department and cross-subsidiary resource circulation with a unified protocol, replacing inefficient ticket-based approval workflows. LAN-first routing enables zero WAN latency for internal circulation.
+**Enterprise groups, government agencies, international organizations**: Standardize internal cross-department and cross-jurisdiction resource circulation with a unified protocol, replacing inefficient ticket-based approval workflows. LAN-first routing enables zero WAN latency for internal circulation.
 
-### Technology Vendors
+### Global South and Developing Nations
 
-**Cloud providers, middleware vendors, SaaS platforms**: Implement the OIP protocol to let your products natively join the decentralized circulation network. Adaptation connectors are your products, listable and tradable.
+**Emerging markets, developing economies, SMEs**: OIP provides a zero-barrier fair channel to global digital markets. Access the same circulation capabilities as developed economies at minimal cost, without depending on any centralized platform.
+
+### Technology Providers
+
+**Cloud providers, middleware vendors, SaaS platforms**: Implement OIP to make your products natively connected to the global circulation network. Adaptation connectors are your products, listable and tradable.
 
 ### Agent Developers
 
@@ -214,11 +238,15 @@ OIP's value grows with every participant. If you are one of the following, OIP n
 
 ### Data and Asset Owners
 
-**Data providers, device manufacturers, content creators**: Standardize and circulate your asset rights with OIP. You decide who has the right to use, under what conditions—rights flow with you.
+**Data providers, device manufacturers, content creators**: Standardize your asset rights with OIP and make them circulable. You decide who can use them and under what conditions—rights flow with you.
 
-### Standards Bodies and Open Source Communities
+### Standards Bodies and Academia
 
-**Standards organizations, open source foundations, academic research**: Participate in protocol evolution, contribute interoperability test cases, and promote ecosystem neutrality. OIP belongs to all participants, not to any single entity.
+**ISO, W3C, IETF and other standards bodies, global universities and research institutions**: Participate in protocol evolution, contribute interoperability test cases, and promote ecosystem neutrality. OIP belongs to all humanity, not to any single entity.
+
+### Civil Society and Public Interest Organizations
+
+**Digital rights organizations, consumer protection agencies, philanthropic foundations**: Participate in protocol governance to ensure the open protocol always serves the public interest, rather than being captured by a few interest groups.
 
 ---
 
@@ -273,10 +301,14 @@ Interoperability  Traffic    Adapter     Influence
 
 ## Contributing
 
+OIP belongs to all humanity. Contributions from any organization or individual worldwide are welcome:
+
 1. Fork this repository
 2. Create a feature branch (`feat/xxx`)
 3. Commit your changes
 4. Create a Pull Request
+
+Contributions extend beyond code—documentation translations, use case designs, interoperability tests, and scenario validations are equally important.
 
 ---
 
@@ -286,4 +318,4 @@ This project is licensed under the **GNU Affero General Public License v3 (AGPLv
 
 [![AGPLv3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
-AGPLv3 ensures that the protocol and its derivative implementations remain open—any network service based on OIP must disclose its source code, preventing the protocol from being privatized into a new lock-in via fork.
+AGPLv3 ensures that the protocol and its derivative implementations remain open—any network service based on OIP must disclose its source code, preventing the protocol from being privatized into a new lock-in via fork. This is not only a guardian of open spirit, but also a fair promise to all global participants: **no one can monopolize the public infrastructure.**
