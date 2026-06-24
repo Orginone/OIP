@@ -8,20 +8,20 @@ English | [中文](./README.md)
 
 ## Why OIP
 
-### Two Paths to Unification
+### A Unified Market Needs Infrastructure
 
-Humanity has always sought ways to "unify." Over two thousand years ago, Qin Shi Huang **standardized the script, axle widths, weights, and measures**, relying on the coercive power of a central authority to make the realm "follow one ethic." This approach persists today—modern centralized platforms use the same "coercion" to unify standards: if you join my platform, you must use my identity system, my permission model, my transaction rules, and my traffic gateway.
+A unified market is not built by a single administrative decree. Over two thousand years ago, Qin Shi Huang **standardized the script, axle widths, weights, and measures**, relying on the coercive power of a central authority to make the realm "follow one ethic"—this is **top-down unification**. Modern centralized platforms follow the same logic: if you join my platform, you must use my identity system, my permission model, my transaction rules, and my traffic gateway.
 
-The cost of **centralized unification** is:
+The cost of **centralized unification** is the loss of market vitality:
 
 - **Traffic lock-in**: Merchant-customer relationships are intercepted by the platform; market traffic data becomes the platform's private property
 - **Rights attached**: Permissions are statically welded into systems via ACLs and role bindings, unable to flow
 - **Migration blocked**: Proprietary permission and transaction models make it hard for market participants to choose their own technology
 - **Innovation suppressed**: New entrants must adapt to incumbent platforms' proprietary protocols, with high barriers
 
-But the history of the Internet tells us that the unification that truly changed the world was not achieved by coercion, but by **protocols**. TCP/IP forced no one, yet it unified the global network. HTTP forced no one, yet it unified the World Wide Web. SMTP forced no one, yet it unified email.
+But the history of the Internet tells us that the unification that truly changed the world was not achieved by coercion, but by **protocols**. TCP/IP forced no one, yet it unified the global network. HTTP forced no one, yet it unified the World Wide Web. SMTP forced no one, yet it unified email. **Protocols are the infrastructure of a unified market**—they command no one, yet everyone can interoperate on them.
 
-**What OIP does is unify the flow of rights through protocol.**
+**What OIP does is unify the flow of rights through protocol, providing the underlying infrastructure for a unified market.**
 
 ### The Open Protocol Way
 
@@ -40,6 +40,31 @@ Centralized Unification           Open Protocol Unification
 ```
 
 This is no utopia—the Internet itself is the proof. OIP simply extends the Internet's unification of "data transport" to the unification of "rights circulation."
+
+### Emergence of the Optimal Balance
+
+The deep logic of open protocols is consistent with the laws of "finding optimal solutions" in nature and mathematics:
+
+| Domain | Law | Correspondence to Open Protocols |
+| --- | --- | --- |
+| **Mathematics** | Shortest path theorem | Participants autonomously negotiate to find the shortest path for rights circulation |
+| **Physics** | Principle of least action | Systems naturally evolve to the lowest-energy, highest-efficiency state |
+| **Biology** | Evolution | Diverse participants evolve optimal collaboration patterns through trial and selection |
+| **Optimization** | Gradient descent in high-dimensional space | Local adjustments by all participants converge to a global optimum |
+
+In the OIP network, **humans, human-agent, and agent-agent** communicate openly based on a unified protocol. Every negotiation, transaction, and delegation is a "local gradient update." Without central scheduling, the network gradually converges to the **optimal balance point** of rights circulation—lowest cost, highest efficiency, widest coverage.
+
+```text
+       Human ←→ Human
+         ↘     ↙
+   Agent ←→ Agent
+         ↗     ↖
+       Human ←→ Agent
+
+  Open communication based on unified protocol
+  Local negotiation → Global convergence
+  Emergence of optimal balance
+```
 
 ### Why Now
 
@@ -199,19 +224,40 @@ OIP's value grows with every participant. If you are one of the following, OIP n
 
 ## How to Join the Ecosystem
 
-### Step 1: Implement the Protocol
+### Protocol Evolution Path
+
+OIP is not built overnight. It evolves in phases, each laying the foundation for the next:
+
+```text
+Phase 1: Foundation        Phase 2: Market          Phase 3: Agent Emergence
+┌──────────────┐           ┌──────────────┐         ┌──────────────┐
+│ Core protocol │ ───────> │ Market layer  │ ──────> │ Agent autonomy │
+│ ID/Rights/Token│          │ List/Find/Settle│       │ Negotiate/Trade│
+└──────────────┘           └──────────────┘         └──────────────┘
+  Peer interop              Traffic to users         Optimal balance
+```
+
+| Phase | Goal | Milestone |
+| --- | --- | --- |
+| **Phase 1: Foundation** | Implement core layers (identity, rights description, token, transfer) | Two independent implementations interoperate |
+| **Phase 2: Market Connectivity** | Implement market circulation layer, build OIP-based markets | Multiple markets interoperate cross-platform, traffic belongs to participants |
+| **Phase 3: Agent Emergence** | Agents autonomously negotiate, trade, and orchestrate based on the protocol | Humans and agents communicate openly, optimal balance emerges |
+
+### Participant Action Guide
+
+**Step 1: Implement the Protocol**
 
 Implement the OIP core layers (identity, rights description, token, transfer) following the [docs/OIP.md](docs/OIP.md) specification. You are free to choose your tech stack, as long as you meet the conformance requirements.
 
-### Step 2: Connect to the Market
+**Step 2: Connect to the Market**
 
 Implement the market circulation layer and build an OIP-based circulation/trading market. Your market automatically gains interoperability with other OIP markets.
 
-### Step 3: Provide Adapters
+**Step 3: Provide Adapters**
 
 Develop adaptation connectors for existing systems—ERP, CRM, e-commerce platforms—enabling legacy systems to join the OIP network with low intrusion. Adaptation connectors are listable and tradable as your assets.
 
-### Step 4: Contribute to the Ecosystem
+**Step 4: Contribute to the Ecosystem**
 
 Contribute interoperability test cases, reference implementations, and best practices. Participate in protocol evolution discussions. Every contribution makes the network stronger.
 
